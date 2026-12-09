@@ -52,7 +52,9 @@ export function BookForm({ book, onSuccess, submitLabel }: Props) {
                                 id="category"
                                 name="category"
                                 required
-                                defaultValue={book?.category ?? BOOK_CATEGORIES[0]}
+                                defaultValue={
+                                    book?.category ?? BOOK_CATEGORIES[0]
+                                }
                                 className="border-input h-9 rounded-md border bg-transparent px-3 text-sm shadow-xs outline-none"
                             >
                                 {categories.map((category) => (
@@ -95,6 +97,19 @@ export function BookForm({ book, onSuccess, submitLabel }: Props) {
                         <InputError message={errors.qty} />
                     </div>
                     <div className="grid gap-2">
+                        <Label htmlFor="borrow_fee">Borrow Fee per Day</Label>
+                        <Input
+                            id="borrow_fee"
+                            name="borrow_fee"
+                            type="number"
+                            min="0"
+                            step="0.01"
+                            required
+                            defaultValue={book?.borrow_fee ?? ''}
+                        />
+                        <InputError message={errors.borrow_fee} />
+                    </div>
+                    <div className="grid gap-2">
                         <Label htmlFor="image">Book Cover</Label>
                         <Input
                             id="image"
@@ -102,7 +117,9 @@ export function BookForm({ book, onSuccess, submitLabel }: Props) {
                             type="file"
                             accept="image/jpeg,image/png,image/webp"
                         />
-                        <p className="text-xs text-zinc-500">JPEG, PNG, or WebP up to 5 MB.</p>
+                        <p className="text-xs text-zinc-500">
+                            JPEG, PNG, or WebP up to 5 MB.
+                        </p>
                         <InputError message={errors.image} />
                     </div>
                     <Button

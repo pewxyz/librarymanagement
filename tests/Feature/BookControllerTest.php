@@ -141,7 +141,7 @@ test('an authenticated user can add a book with a cover image', function () {
 });
 
 test('an admin can update a book', function () {
-    $book = Book::factory()->create(['title' => 'Old Title']);
+    $book = Book::factory()->create(['title' => 'Old Title', 'qty' => 4]);
 
     $this->actingAs(User::factory()->create(['role' => 'admin']))
         ->from(route('books.index'))
@@ -150,13 +150,14 @@ test('an admin can update a book', function () {
             'author' => $book->author,
             'category' => $book->category,
             'borrow_fee' => $book->borrow_fee,
-            'qty' => $book->qty,
+            'qty' => 7,
             'status' => 'Borrowed',
         ])
         ->assertRedirect(route('books.index'))
         ->assertSessionHas('success');
 
     expect($book->refresh()->title)->toBe('New Title');
+    expect($book->qty)->toBe(7);
     expect($book->status)->toBe('Borrowed');
 });
 
